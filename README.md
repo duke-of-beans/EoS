@@ -4,7 +4,7 @@ AST-level code quality scanning: structural analysis, dependency mapping, and he
 
 ## The problem
 
-Most quick code-quality checks are text-pattern-based — grep for something that looks wrong. That misses structural problems (a function doing too much, a dependency graph that's quietly become circular, a module nobody else references anymore) that only show up once you're actually looking at the parsed structure of the codebase.
+Most quick code-quality checks are text-pattern-based: grep for something that looks wrong. That misses structural problems (a function doing too much, a dependency graph that's quietly become circular, a module nobody else references anymore) that only show up once you're actually looking at the parsed structure of the codebase.
 
 ## What it does
 
