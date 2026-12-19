@@ -1,0 +1,11 @@
+{
+  "name": "eos-lookalike-prototype",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "Standalone lookalike-sender prototype extracted from the homoglyph scanner idea",
+  "scripts": {
+    "test": "node --test",
+    "demo": "node scripts/demo.mjs"
+  }
+}
