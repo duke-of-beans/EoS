@@ -1,0 +1,29 @@
+{
+  "ran": true,
+  "result": "Built a standalone lookalike_score(domain, watchlist) with a curated confusables map and 12 passing unit tests. Homoglyph and leetspeak variants score 1.000 (Cyrillic a/e) or 0.909 (dav1dkirsch.me), while the real domain and hulu.com score 0; the main false positives are davidkirsch.com at 0.850 (same label, different TLD) and david-kirsch.me at 0.917.",
+  "data": "Synthetic sample of 10 domains scored against watchlist davidkirsch.me plus placeholder ghm.example and covos.example; no live mail or real sender corpus was touched.",
+  "not_run_because": null,
+  "next": [
+    {
+      "task": "Replace the ghm.example and covos.example placeholders with the real GHM and COVOS registrable domains, then score a captured set of real sender domains to measure the actual false-positive rate.",
+      "why": "The prototype has only been run on synthetic names, so its real-world precision is unknown.",
+      "obvious": true,
+      "repo": "duke-of-beans/eos",
+      "needs_david": "Needs David's real sender-domain corpus and the real GHM/COVOS domains to calibrate."
+    },
+    {
+      "task": "Add a shadow-mode hook in the email classifier behind a disabled flag that logs lookalike scores without changing delivery or quarantine.",
+      "why": "Shadow logging is the low-risk way to collect the false-positive evidence needed before enabling any blocking.",
+      "obvious": true,
+      "repo": "duke-of-beans/eos",
+      "needs_david": null
+    },
+    {
+      "task": "Add public-suffix-aware registrable-domain extraction and punycode/IDN decoding before comparing domains.",
+      "why": "The current last-label split and literal TLD comparison will mis-handle .co.uk and xn-- domains.",
+      "obvious": false,
+      "repo": "duke-of-beans/eos",
+      "needs_david": null
+    }
+  ]
+}
